@@ -1,0 +1,140 @@
+{
+  "fidelity": [
+    {
+      "generator": "CTGAN",
+      "status": "ok",
+      "rows": 932,
+      "ks_mean": 0.3276184823303808,
+      "ks_median": 0.27929184549356223,
+      "ks_max": 0.5517258697835814,
+      "ks_worst_column": "V17",
+      "corr_mean_abs_diff": 0.2218252023087753,
+      "corr_frobenius": 9.393389986844555,
+      "fraud_rate_synth": 0.40772532188841204
+    },
+    {
+      "generator": "DistilGPT-2",
+      "status": "ok",
+      "rows": 932,
+      "ks_mean": 0.16941557848598301,
+      "ks_median": 0.18459729705049763,
+      "ks_max": 0.27534015158433023,
+      "ks_worst_column": "V22",
+      "corr_mean_abs_diff": 0.2157870791861363,
+      "corr_frobenius": 8.883792331791414,
+      "fraud_rate_synth": 0.02575107296137339
+    }
+  ],
+  "tstr": [
+    {
+      "train_data": "Real (TRTR reference)",
+      "model": "RandomForest",
+      "pr_auc": 0.7197747127699508,
+      "f1_fraud": 0.45325779036827196,
+      "note": ""
+    },
+    {
+      "train_data": "Real (TRTR reference)",
+      "model": "MLP",
+      "pr_auc": 0.7281384409410226,
+      "f1_fraud": 0.5509433962264151,
+      "note": ""
+    },
+    {
+      "train_data": "CTGAN",
+      "model": "RandomForest",
+      "pr_auc": 0.010923156613588563,
+      "f1_fraud": 0.017435679353604083,
+      "note": ""
+    },
+    {
+      "train_data": "CTGAN",
+      "model": "MLP",
+      "pr_auc": 0.043191957235800583,
+      "f1_fraud": 0.009009009009009009,
+      "note": ""
+    },
+    {
+      "train_data": "DistilGPT-2",
+      "model": "RandomForest",
+      "pr_auc": 0.617816244835502,
+      "f1_fraud": 0.7151515151515152,
+      "note": ""
+    },
+    {
+      "train_data": "DistilGPT-2",
+      "model": "MLP",
+      "pr_auc": 0.34884925392110605,
+      "f1_fraud": 0.46875,
+      "note": ""
+    }
+  ],
+  "privacy": [
+    {
+      "generator": "CTGAN",
+      "group": "overall",
+      "n_members": 940,
+      "n_nonmembers": 9400,
+      "auc": 0.5262590538705297,
+      "tpr_at_1pct_fpr": 0.043617021276595745,
+      "min_resolvable_fpr": 0.00010638297872340425,
+      "tpr_at_0.1pct_fpr": 0.007446808510638298,
+      "note": ""
+    },
+    {
+      "generator": "CTGAN",
+      "group": "non-fraud",
+      "n_members": 846,
+      "n_nonmembers": 9306,
+      "auc": 0.4896405074841773,
+      "tpr_at_1pct_fpr": 0.016548463356973995,
+      "min_resolvable_fpr": 0.0001074575542660649,
+      "tpr_at_0.1pct_fpr": 0.002364066193853428,
+      "note": ""
+    },
+    {
+      "generator": "CTGAN",
+      "group": "fraud",
+      "n_members": 94,
+      "n_nonmembers": 94,
+      "auc": 0.5495699411498415,
+      "tpr_at_1pct_fpr": 0.010638297872340425,
+      "min_resolvable_fpr": 0.010638297872340425,
+      "tpr_at_0.1pct_fpr": NaN,
+      "note": "0.1% FPR below resolution (1 FP = 1.06% FPR)"
+    },
+    {
+      "generator": "DistilGPT-2",
+      "group": "overall",
+      "n_members": 940,
+      "n_nonmembers": 9400,
+      "auc": 0.5412119737437755,
+      "tpr_at_1pct_fpr": 0.03829787234042553,
+      "min_resolvable_fpr": 0.00010638297872340425,
+      "tpr_at_0.1pct_fpr": 0.00425531914893617,
+      "note": ""
+    },
+    {
+      "generator": "DistilGPT-2",
+      "group": "non-fraud",
+      "n_members": 846,
+      "n_nonmembers": 9306,
+      "auc": 0.49825806985909593,
+      "tpr_at_1pct_fpr": 0.015366430260047281,
+      "min_resolvable_fpr": 0.0001074575542660649,
+      "tpr_at_0.1pct_fpr": 0.004728132387706856,
+      "note": ""
+    },
+    {
+      "generator": "DistilGPT-2",
+      "group": "fraud",
+      "n_members": 94,
+      "n_nonmembers": 94,
+      "auc": 0.5487777274784971,
+      "tpr_at_1pct_fpr": 0.010638297872340425,
+      "min_resolvable_fpr": 0.010638297872340425,
+      "tpr_at_0.1pct_fpr": NaN,
+      "note": "0.1% FPR below resolution (1 FP = 1.06% FPR)"
+    }
+  ]
+}

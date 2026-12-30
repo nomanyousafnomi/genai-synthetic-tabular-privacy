@@ -1,0 +1,22 @@
+# COM748 Master's Project — pinned environment
+# Target: Python 3.13 on CPU only. No CUDA.
+#
+#   python3 -m venv .venv
+#   .venv/bin/pip install --index-url https://download.pytorch.org/whl/cpu torch==2.14.1+cpu
+#   .venv/bin/pip install -r requirements.txt
+#
+# PyTorch MUST come from the CPU wheel index above: the default index pulls
+# ~3 GB of CUDA libraries that this machine cannot use and has no room for.
+torch==2.14.1+cpu
+numpy==2.5.4
+pandas==2.3.3
+scipy==1.18.1
+scikit-learn==1.9.1
+matplotlib==3.11.2
+PyYAML==6.0.3
+ctgan==0.12.1
+transformers==5.20.2
+accelerate==1.15.0
+datasets==5.1.0
+python-docx==1.2.0
+pillow==13.0.0

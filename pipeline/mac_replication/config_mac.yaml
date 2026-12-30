@@ -1,0 +1,33 @@
+# Mac-native overlay (Apple M5 Pro). SPEED, DEVICE AND PATH SETTINGS ONLY.
+# The experiment itself (seeds, sizes, hyper-parameters) comes unchanged from base_config.
+# Every value below was chosen by measurement: mac_native_runs/HARDWARE.md and mac_native_runs/tuning/.
+base_config: 03_week2_methodology/config.yaml
+
+device:                     # auto | mps | cpu   (auto = mps when torch.backends.mps.is_available())
+  llm: auto                 # DistilGPT-2 fine-tune + sampling; float32 (see dtype)
+  ctgan: auto               # behaves on MPS like on CPU (tuning/ctgan.json); speed equal within noise
+dtype: float32              # bfloat16 differed by up to 0.0127 per-step loss; float16 by 0.243 -> not used
+
+threads:
+  torch: 4                  # MPS training is thread-insensitive; CTGAN-CPU fastest at 4 (tuning/threads.json)
+  sklearn_n_jobs: 12        # fastest RF fit+predict; predictions identical for 1..18 (tuning/njobs.json)
+
+sampling:
+  generate_batch_size: 32   # = config.yaml sample_batch_size. 256 is 1.48x faster and greedy-identical,
+                            # but larger batches give more raw rows per pass under the pre-registered
+                            # 12-pass cap, which changes truncation behaviour -> kept at 32.
+  max_passes: 12            # protocol.md D2 (was hard-coded in run_generators.py)
+  max_seconds: 2700         # protocol.md D2 45-minute guard
+
+concurrency:
+  max_parallel_jobs: 2      # 2 jobs: 56 s vs 60 s sequential; GPU already saturated (tuning/concurrency.log)
+
+paths:
+  splits: 03_week2_methodology/data/splits        # tracked, read-only
+  raw_csv: 03_week2_methodology/data/raw/creditcard.csv
+  runs: mac_native_runs
+  checkpoints: .cache/mac_ckpt                    # gitignored; one checkpoint per stage, overwritten
+  hf_cache: .cache/hf
+
+disk:
+  min_free_gb: 10           # stop a long stage below this

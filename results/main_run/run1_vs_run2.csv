@@ -1,0 +1,8 @@
+run,model,status,rows,v1_negative_frac,allcol_negative_frac,v1_min,v1_max,std_ratio_median,std_ratio_min,fraud_share,malformed_rate,fit_minutes
+real,member set,ok,940,0.5319,0.5138,-32.54,2.33,1.0,1.0,0.1,,
+run1_prefix_fault,llm_target,ok,940,0.0,0.4881,0.0,1.48,0.2558,0.0629,0.0032,0.158,46.7
+run1_prefix_fault,llm_shadow0,ok,821,0.011,0.4789,-6.35,20.59,0.4031,0.1724,0.0658,0.7241,45.3
+run1_prefix_fault,llm_shadow1,ok,940,0.0,0.4815,0.0,1.33,0.3797,0.0789,0.0181,0.4351,42.8
+run2_d2_fix,llm_target,ok,940,0.5723,0.4581,-12.89,2.26,0.5291,0.2113,0.0255,0.2578,45.8
+run2_d2_fix,llm_shadow0,ok,932,0.3852,0.4483,-5.85,2.3,0.4377,0.2108,0.0225,0.72,45.4
+run2_d2_fix,llm_shadow1,ok,940,0.2894,0.5248,-10.43,2.99,0.3889,0.196,0.0138,0.1667,43.5

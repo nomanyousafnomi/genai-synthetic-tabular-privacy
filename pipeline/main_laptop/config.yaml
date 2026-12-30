@@ -1,0 +1,86 @@
+# COM748 Master's Project — experiment configuration
+# Fixed BEFORE any generator was trained. Seeds and sizes here are the ones used.
+# Sizing rationale is in protocol.md; hardware measurements in experiments/bench_cpu.json.
+
+seed: 42
+seeds:
+  split: 42
+  ctgan: 42
+  llm: 42
+  sampling: 42
+  attack: 42
+  shadow_offsets: [101, 202]          # one per shadow generator
+
+hardware:                              # read from the machine, not assumed
+  cpu: "Intel(R) Core(TM) i7-4702HQ CPU @ 2.20GHz"
+  physical_cores: 4
+  logical_cores: 8
+  gpu: none                            # Quadro K1100M present but no driver; unusable
+  torch_threads: 4                     # fastest of {2,4,6,8} in bench_cpu.json
+  torch_build: "2.14.1+cpu"
+
+dataset:
+  source: openml
+  data_id: 1597
+  rows: 284807
+  frauds: 492
+  fraud_rate: 0.001727
+  # 9,144 rows (3.2%) are exact duplicates once Kaggle's Time column is absent,
+  # including 19 duplicated frauds. They are dropped BEFORE splitting: a
+  # "non-member" that is a byte-identical copy of a member is effectively a
+  # member and would corrupt the membership-inference result.
+  deduplicate: true
+  rows_after_dedup: 275663
+  frauds_after_dedup: 473
+  columns: 30                          # V1..V28, Amount, Class — OpenML omits Kaggle's Time
+  label: Class
+  raw_csv: data/raw/creditcard.csv
+
+# ---------------------------------------------------------------- partitioning
+# 1:9 case-control member set. Only 492 frauds exist in the world; a CPU-sized
+# member set at the natural 0.173% rate would hold ~2 of them, which no generator
+# can model and no TSTR run can measure. Frauds are therefore split four ways
+# across disjoint groups and non-frauds are subsampled around them.
+splits:
+  member:                              # both generators train on exactly this
+    fraud: 94
+    nonfraud: 846                      # 940 rows, 1:9 case-control
+  nonmember:                           # never seen by any target generator; MIA negatives
+    fraud: 94
+    nonfraud: 9306                     # 9,400 rows: 9.4 FP at 0.1% FPR, so resolvable
+  test:                                # TSTR, held at the natural fraud rate
+    fraud: 94
+    nonfraud: 54336                    # 54,430 rows at 0.173% fraud
+  shadow_pool:                         # ONE pool, repartitioned per shadow (Shokri allows
+    fraud: 188                         # shadow training sets to overlap each other)
+    nonfraud: 10152
+  n_shadows: 2
+
+# ---------------------------------------------------------------- generators
+generators:
+  ctgan:
+    epochs: 300
+    batch_size: 500
+    enable_gpu: false
+  llm:
+    model: distilgpt2
+    serialisation: compact            # values only, fixed column order, space separated
+    decimals: 2
+    epochs: 8
+    train_batch_size: 8
+    learning_rate: 5.0e-5
+    max_length: 128
+    sample_batch_size: 32             # 0.818 s/row measured; 8 and 16 were slower
+    max_new_tokens: 120
+    top_p: 0.95
+    temperature: 1.0
+
+sampling:
+  n_synthetic: 940                    # equals the member set size, same for both generators
+  fallback_n_synthetic: 500           # applied to BOTH generators if sampling overruns
+
+paths:
+  experiments: experiments
+  results: ../04_week3_evaluation/results
+  figures: ../04_week3_evaluation/figures
+  evidence: ../04_week3_evaluation/evidence

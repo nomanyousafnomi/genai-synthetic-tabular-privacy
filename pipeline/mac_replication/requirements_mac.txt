@@ -1,0 +1,26 @@
+# COM748 Master's Project: environment for an Apple Silicon Mac (arm64, macOS)
+#
+# Same packages and versions as ../requirements.txt (the Linux CPU build),
+# with one difference: torch is NOT pinned to "+cpu". The "+cpu" local version
+# exists only on the PyTorch CPU wheel index for Linux and Windows; on macOS the
+# ordinary PyPI wheel is the right one and already runs on the CPU (and can use
+# the Apple GPU through MPS, which this project does not rely on).
+#
+#   python3.13 -m venv .venv
+#   .venv/bin/pip install --upgrade pip
+#   .venv/bin/pip install -r mac_setup/requirements_mac.txt
+#
+# Target: Python 3.13 (the Linux build used 3.13.5).
+torch==2.14.1
+numpy==2.5.4
+pandas==2.3.3
+scipy==1.18.1
+scikit-learn==1.9.1
+matplotlib==3.11.2
+PyYAML==6.0.3
+ctgan==0.12.1
+transformers==5.20.2
+accelerate==1.15.0
+datasets==5.1.0
+python-docx==1.2.0
+pillow==13.0.0

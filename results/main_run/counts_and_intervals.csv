@@ -1,0 +1,13 @@
+kind,generator,model,synthetic_fraud_rows,train_rows,pr_auc,pr_auc_ci95,f1_fraud,f1_ci95,group,n_members,n_nonmembers,min_resolvable_fpr_pct,auc,auc_ci95,tpr_at_1pct_fpr,tpr_at_0.1pct_fpr
+TSTR,Real (reference),RandomForest,94.0,940.0,0.7198,"[0.608, 0.820]",0.4533,"[0.385, 0.515]",,,,,,,,
+TSTR,Real (reference),MLP,94.0,940.0,0.7281,"[0.629, 0.817]",0.5509,"[0.473, 0.620]",,,,,,,,
+TSTR,CTGAN,RandomForest,380.0,932.0,0.0109,"[0.007, 0.024]",0.0174,"[0.012, 0.023]",,,,,,,,
+TSTR,CTGAN,MLP,380.0,932.0,0.0432,"[0.022, 0.083]",0.009,"[0.007, 0.011]",,,,,,,,
+TSTR,DistilGPT-2,RandomForest,24.0,932.0,0.6178,"[0.506, 0.733]",0.7152,"[0.625, 0.791]",,,,,,,,
+TSTR,DistilGPT-2,MLP,24.0,932.0,0.3488,"[0.253, 0.445]",0.4688,"[0.361, 0.565]",,,,,,,,
+MIA,CTGAN,,,,,,,,overall,940.0,9400.0,0.011,0.5263,"[0.505, 0.547]",0.0436,0.0074
+MIA,CTGAN,,,,,,,,non-fraud,846.0,9306.0,0.011,0.4896,"[0.470, 0.511]",0.0165,0.0024
+MIA,CTGAN,,,,,,,,fraud,94.0,94.0,1.064,0.5496,"[0.472, 0.626]",0.0106,not resolvable
+MIA,DistilGPT-2,,,,,,,,overall,940.0,9400.0,0.011,0.5412,"[0.522, 0.562]",0.0383,0.0043
+MIA,DistilGPT-2,,,,,,,,non-fraud,846.0,9306.0,0.011,0.4983,"[0.478, 0.519]",0.0154,0.0047
+MIA,DistilGPT-2,,,,,,,,fraud,94.0,94.0,1.064,0.5488,"[0.468, 0.629]",0.0106,not resolvable

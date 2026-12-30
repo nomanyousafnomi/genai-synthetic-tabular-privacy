@@ -1,0 +1,55 @@
+# Tier 2: EXPLORATORY, NOT PART OF THE ORIGINAL PRE-REGISTERED DESIGN.
+# Fixed before any Tier 2 run (protocol_t2.md). Anything not listed comes unchanged from
+# 03_week2_methodology/config.yaml; device and speed settings come from config_mac.yaml.
+label: "exploratory and not part of the original pre-registered design"
+tier1_run: mac_native_runs/20261115_045804      # Tier 1 targets and shadows 0/1 are reused from here
+bootstrap: {resamples: 1000, seed: 42}
+
+t2_1_seeds:
+  new_seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  tier1_seed: 42                                 # -> 11 seeds per family
+  attack_shadows: tier1_pair                     # pre-registered 2-shadow attack, fixed
+  near_chance_band: [0.45, 0.60]
+
+t2_2_shadows:
+  n_shadows: 100
+  shadow_offsets_rule: "101*i, i=1..100"
+  shadow_seed: 42
+  k_values: [2, 5, 10, 30, 100]
+  min_valid_rows: 900                            # shadows below this are excluded (reported)
+  artefact_tpr01_threshold: 0.01
+
+t2_3_budget:
+  target_seeds: [42, 1, 2]
+  shadow_seed: 42
+  max_epochs: 64
+  sample_at_epochs: [8, 16, 32, 64]
+  sampling_reseed: 42
+
+t2_4_pretraining:
+  seeds: [42, 1, 2]
+  random_init_shadows_seed: 42
+  epochs: 8
+
+t2_5_decimals:
+  decimals: [3, 4]
+  seeds: [42, 1, 2]
+  caps:                                           # max_new_tokens = longest + 8; max_length = longest + 16
+    3: {longest: 119, max_new_tokens: 127, max_length: 135}
+    4: {longest: 140, max_new_tokens: 148, max_length: 156}
+
+t2_6_member_size:
+  sizes: [1880, 3760]
+  member_fraud: 94                                # fraud share 5.0% and 2.5%
+  seed: 42
+  n_shadows: 2
+  shadow_offsets: [101, 202]
+
+t2_7_dp:
+  run_only_if_feasible: true
+  target_epsilons: [8, 3]
+  delta: 1.0e-5
+  max_grad_norm: 1.0
+  sample_rate: 0.00851063829787234                # 8 / 940, Poisson sampling
+  epochs: 8
+  seed: 42
